@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Token Length Checker — Plus</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <!-- Word Cloud & Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="theme-dark">
+  <div class="container">
+    <header class="header">
+      <h1>Token Length Checker <span class="badge">Plus</span></h1>
+      <button id="themeToggle" class="secondary small">Toggle Theme</button>
+    </header>
+    <p class="sub">Space-split token counter with extra analysis, visuals, and exports.</p>
+
+    <div class="grid">
+      <div class="card">
+        <label for="textInput" class="label">Your text</label>
+        <textarea id="textInput" placeholder="Paste or type here..." rows="10"></textarea>
+        <div class="controls">
+          <label class="checkbox">
+            <input type="checkbox" id="stopwordsToggle">
+            Remove stopwords
+          </label>
+          <button id="btnCount">Analyze via API</button>
+          <button id="btnClear" class="secondary">Clear</button>
+          <button id="btnCopy" class="secondary">Copy tokens</button>
+          <button id="btnExportJson" class="secondary">Download JSON</button>
+          <button id="btnExportCsv" class="secondary">Download CSV</button>
+        </div>
+        <div id="liveCount" class="muted">Live count: 0</div>
+        <div id="apiCount" class="result">API count: –</div>
+      </div>
+
+      <div class="card">
+        <h3>Stats</h3>
+        <div class="stats-grid">
+          <div><span>Words</span><strong id="stWords">–</strong></div>
+          <div><span>Chars</span><strong id="stChars">–</strong></div>
+          <div><span>Sentences</span><strong id="stSentences">–</strong></div>
+          <div><span>Paragraphs</span><strong id="stParas">–</strong></div>
+          <div><span>Unique</span><strong id="stUnique">–</strong></div>
+          <div><span>Avg Len</span><strong id="stAvgLen">–</strong></div>
+          <div><span>Read Time</span><strong id="stRead">–</strong></div>
+          <div><span>Longest</span><strong id="stLongest">–</strong></div>
+          <div><span>Shortest</span><strong id="stShortest">–</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Top 5 Words</h3>
+        <canvas id="freqChart" height="140"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Word Cloud</h3>
+        <div id="cloud" class="cloud"></div>
+      </div>
+
+      <div class="card">
+        <h3>Tokens (API)</h3>
+        <div id="tokenContainer" class="tokens"></div>
+      </div>
+    
+      <div class="card" id="gemini-card">
+        <h3>Gemini tools</h3>
+        <div class="controls">
+          <label class="checkbox"><input type="checkbox" class="g-task" value="summary" checked> Summary</label>
+          <label class="checkbox"><input type="checkbox" class="g-task" value="simplify" checked> Simplify</label>
+          <label class="checkbox"><input type="checkbox" class="g-task" value="keywords" checked> Keywords</label>
+          <label class="checkbox"><input type="checkbox" class="g-task" value="quiz"> Quiz</label>
+          <label class="checkbox"><input type="checkbox" class="g-task" value="retokenize"> ≤Tokens</label>
+          <input id="g-max-tokens" type="number" value="120" min="20" step="10" style="width:7rem" />
+          <button id="ask-gemini" class="primary">Ask Gemini</button>
+        </div>
+        <pre id="gemini-output" style="white-space:pre-wrap;min-height:8rem"></pre>
+
+        <div class="row" style="gap:.5rem;margin-top:.5rem">
+          <button id="btnGeminiCopy" class="secondary">Copy JSON</button>
+          <button id="btnGeminiDownload" class="secondary">Download JSON</button>
+        </div>
+        <div id="gemini-sections"></div>
+        <div id="quiz-actions" style="display:none; gap:.5rem; margin-top:.5rem">
+          <button id="btnStartQuiz" class="primary">Start Quiz</button>
+          <button id="btnResetQuiz" class="secondary">Reset</button>
+        </div>
+        <div id="quiz-ui"></div>
+
+      </div>
+
+
+    <footer>
+      <span>Built with Flask + HTML/CSS/JS</span>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/gemini_addons.js?v=v3stable" defer></script>
+</body>
+</html>
